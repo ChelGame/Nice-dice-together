@@ -1,0 +1,109 @@
+.createPanel {
+    position: absolute;
+    z-index: 5;
+    left: clamp(12px, 1.6vw, 24px);
+    bottom: clamp(12px, 1.6vw, 24px);
+    width: 176px;
+    overflow: hidden;
+    border: 1px solid rgb(222 227 231 / 18%);
+    border-radius: 12px;
+    background: rgb(20 22 25 / 88%);
+    box-shadow: 0 12px 34px rgb(0 0 0 / 35%), inset 0 1px 0 rgb(255 255 255 / 5%);
+    color: #e8ebee;
+    font: 12px Arial, Helvetica, sans-serif;
+    cursor: default;
+    backdrop-filter: blur(14px);
+}
+.createPanelOpen { width: 214px; max-height: min(72%, 540px); overflow-y: auto; }
+.createHeader { display: flex; min-height: 43px; align-items: center; justify-content: space-between; padding: 7px 10px 7px 13px; color: #c9cdd1; font-size: 10px; letter-spacing: .13em; }
+.panelToggle { display: grid; width: 27px; height: 27px; place-items: center; padding: 0; border: 1px solid rgb(255 255 255 / 13%); border-radius: 50%; background: #842129; color: #fff; font-size: 18px; cursor: pointer; }
+.panelToggle:hover { background: #bd2b35; }
+.createBody { display: grid; gap: 6px; padding: 0 9px 10px; }
+.createButton,
+.roleButton { min-height: 34px; padding: 7px 9px; border: 1px solid rgb(255 255 255 / 11%); border-radius: 7px; background: rgb(255 255 255 / 4%); color: #e8ebee; font-size: 11px; text-align: left; cursor: pointer; }
+.createButton:hover,
+.roleButton:hover { border-color: rgb(238 64 74 / 48%); background: rgb(191 40 51 / 15%); }
+.roleButton { color: #ff858a; font-size: 10px; text-align: center; }
+.bestiaryList { display: grid; max-height: 230px; gap: 9px; overflow-y: auto; padding: 8px; border: 1px solid rgb(255 255 255 / 9%); border-radius: 7px; background: rgb(0 0 0 / 22%); }
+.bestiaryList section { display: grid; gap: 4px; }
+.bestiaryList h3 { margin: 0 0 2px; color: #ff858a; font-size: 10px; }
+.bestiaryList section button { padding: 6px 7px; border: 0; border-radius: 5px; background: rgb(255 255 255 / 5%); color: #e7e9eb; font-size: 11px; text-align: left; cursor: pointer; }
+.bestiaryList section button:hover { background: rgb(210 43 53 / 24%); }
+
+.noteCard,
+.mobCard,
+.masterCard {
+    position: absolute;
+    left: var(--card-x);
+    top: var(--card-y);
+    display: flex;
+    width: 320px;
+    max-height: 460px;
+    flex-direction: column;
+    gap: 11px;
+    overflow: hidden;
+    padding: 12px;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgb(223 228 232 / 18%);
+    border-radius: 12px;
+    background: linear-gradient(155deg, rgb(36 39 42 / 98%), rgb(19 21 24 / 98%) 65%, rgb(29 30 32 / 98%));
+    box-shadow: 0 16px 42px rgb(0 0 0 / 40%), inset 0 1px 0 rgb(255 255 255 / 6%);
+    color: #edf0f2;
+    font: 13px Arial, Helvetica, sans-serif;
+    user-select: text;
+    cursor: default;
+}
+.noteCard { min-height: 190px; }
+.mobCard { width: 350px; max-height: 480px; border-color: rgb(203 50 58 / 30%); }
+.masterCard { width: 360px; min-height: 360px; max-height: 500px; border-color: rgb(203 50 58 / 36%); }
+.cardDragging { z-index: 8; box-shadow: 0 24px 55px rgb(0 0 0 / 55%); }
+.cardHeader { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.cardHeader > div { display: grid; min-width: 0; flex: 1; gap: 3px; }
+.cardHeader h2 { margin: 0; font-size: 18px; }
+.cardHeader span { color: #9da2a7; font-size: 10px; }
+.cardDragHandle { display: grid; width: 28px; height: 29px; flex: 0 0 28px; place-items: center; padding: 0; border: 1px solid rgb(255 255 255 / 11%); border-radius: 6px; background: rgb(255 255 255 / 4%); color: #ff7278; font-size: 17px; cursor: grab; touch-action: none; user-select: none; }
+.cardDragHandle:active { cursor: grabbing; }
+.cardHeader input { min-width: 0; flex: 1; height: 32px; padding: 4px 7px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 6px; outline: 0; background: rgb(0 0 0 / 20%); color: #f2f4f6; font-size: 13px; }
+.cardHeader input:focus { border-color: rgb(232 58 68 / 68%); }
+.cardHeader input:disabled { border-color: transparent; background: transparent; color: #f2f4f6; }
+.removeButton { display: grid; width: 27px; height: 27px; flex: 0 0 27px; place-items: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #9da2a7; font-size: 19px; cursor: pointer; }
+.removeButton:hover { background: rgb(225 45 56 / 18%); color: #ff777d; }
+.noteCard > textarea,
+.masterField textarea { width: 100%; min-height: 105px; resize: vertical; padding: 9px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 7px; outline: 0; background: rgb(4 5 6 / 28%); color: #e6e9eb; font: 13px/1.45 Arial, Helvetica, sans-serif; }
+.noteCard > textarea:focus,
+.masterField textarea:focus { border-color: rgb(232 58 68 / 62%); }
+.noteCard > textarea:disabled { color: #d3d6d8; }
+.ownerLabel { color: #a4a9ad; font-size: 10px; text-align: right; }
+.mobQuickStats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.mobQuickStats > span { display: grid; gap: 4px; padding: 7px 5px; border-radius: 6px; background: rgb(255 255 255 / 4%); color: #aeb3b7; font-size: 9px; text-align: center; }
+.mobQuickStats b { color: #f1f3f5; font-size: 14px; }
+.mobAbilities { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: hidden; border: 1px solid rgb(255 255 255 / 8%); border-radius: 6px; }
+.mobAbilities > span { display: grid; gap: 3px; padding: 6px 2px; border-right: 1px solid rgb(255 255 255 / 7%); color: #aeb3b7; font-size: 8px; text-align: center; }
+.mobAbilities b { color: #f1f3f5; font-size: 12px; }
+.mobCard p { margin: 0; color: #c3c7ca; font-size: 11px; line-height: 1.45; }
+.mobCard p strong { color: #ff858a; }
+.masterField { display: grid; gap: 5px; color: #ff858a; font-size: 10px; font-weight: 700; }
+.masterField textarea { min-height: 100px; color: #e6e9eb; font-weight: 400; }
+.masterTabs { display: flex; gap: 5px; border-bottom: 1px solid rgb(255 255 255 / 10%); }
+.masterTabs button { flex: 1; padding: 8px; border: 0; border-radius: 6px; background: transparent; color: #b6bbc0; font-size: 12px; cursor: pointer; }
+.masterTabs button[aria-pressed="true"], .masterTabs button:hover { background: rgb(191 40 51 / 25%); color: #fff; }
+.masterContent { display: grid; min-height: 0; align-content: start; gap: 11px; overflow-y: auto; }
+.sharedAvatar, .sharedAvatarFallback { width: 48px; height: 56px; flex: 0 0 48px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 6px; background: rgb(191 40 50 / 12%); object-fit: cover; }
+.sharedAvatarFallback { display: grid; place-items: center; color: #ff858a; font-size: 24px; }
+.sharedBackground { display: grid; gap: 5px; padding: 8px; border-radius: 6px; background: rgb(255 255 255 / 4%); }
+.sharedBackground strong { color: #ff858a; font-size: 11px; }
+.sharedBackground p { margin: 0; color: #d3d6d8; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (min-width: 621px) {
+    .createPanel { right: calc(clamp(12px, 1.6vw, 24px) + 372px); left: auto; }
+}
+
+@media (max-width: 620px) {
+    .createPanel { top: 7px; right: auto; bottom: auto; left: 7px; width: 148px; }
+    .createPanelOpen { width: min(196px, calc(100% - 14px)); max-height: 65%; }
+    .createHeader { min-height: 37px; font-size: 9px; }
+    .panelToggle { width: 24px; height: 24px; }
+    .noteCard { width: 290px; }
+    .mobCard { width: 310px; }
+    .masterCard { width: 310px; }
+}

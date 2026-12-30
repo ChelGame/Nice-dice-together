@@ -1,0 +1,26 @@
+.preview {
+    position: absolute;
+    z-index: 20;
+    width: var(--preview-width);
+    max-width: 70%;
+    overflow: hidden;
+    border: 1px solid rgb(237 102 110 / 48%);
+    border-radius: 10px;
+    background: linear-gradient(150deg, #303235, #17191c);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 55%);
+    color: #f1f2f3;
+    font: 14px Arial, Helvetica, sans-serif;
+    pointer-events: none;
+    transition: width 160ms ease, border-radius 160ms ease;
+}
+.preview header { display: flex; align-items: center; gap: 9px; overflow: hidden; padding: 10px 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.preview header span { color: #ff858a; }
+.compact { width: 150px; border-radius: 7px; animation: fold 160ms ease both; }
+.expanded { animation: unfold 160ms ease both; }
+.content { max-height: 230px; overflow: hidden; padding: 0 12px 10px; border-top: 1px solid rgb(255 255 255 / 10%); color: #c9cdd0; }
+.content p { margin: 8px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.expanded .content { animation: reveal 160ms ease both; }
+@keyframes reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fold { from { width: var(--preview-width); } to { width: 150px; } }
+@keyframes unfold { from { width: 150px; } to { width: var(--preview-width); } }
+@media (prefers-reduced-motion: reduce) { .preview, .compact, .expanded, .expanded .content { animation: none; transition: none; } }

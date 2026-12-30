@@ -1,0 +1,7 @@
+.pocket { display: grid; min-height: 110px; align-content: start; gap: 7px; padding: 10px; border: 1px dashed rgb(240 112 120 / 48%); border-radius: 9px; background: rgb(191 40 51 / 7%); }
+.pocket > p { margin: 10px 0; color: #9da2a7; font-size: 12px; text-align: center; }
+.pocket > p span { display: inline-block; margin-top: 4px; color: #d3a0a4; }
+.note { display: flex; min-width: 0; align-items: center; gap: 8px; overflow: hidden; padding: 9px 10px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 7px; background: linear-gradient(100deg, rgb(190 40 50 / 14%), rgb(255 255 255 / 3%)); color: #e8eaec; font-size: 12px; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: grab; touch-action: none; user-select: none; }
+.note span { flex: 0 0 auto; color: #ff767c; font-size: 15px; }
+.note:active { cursor: grabbing; }
+.source { opacity: .3; }

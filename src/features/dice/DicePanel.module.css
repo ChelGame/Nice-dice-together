@@ -1,0 +1,128 @@
+.console {
+    position: absolute;
+    z-index: 5;
+    right: clamp(12px, 1.6vw, 24px);
+    bottom: clamp(12px, 1.6vw, 24px);
+    display: grid;
+    width: clamp(320px, 28vw, 360px);
+    height: min(560px, 76%);
+    min-height: 390px;
+    grid-template-rows: auto auto auto auto minmax(130px, 1fr) auto;
+    gap: 10px;
+    overflow: hidden;
+    padding: 15px;
+    border: 1px solid rgb(226 206 234 / 25%);
+    border-radius: 15px;
+    background: rgb(23 25 28 / 88%);
+    box-shadow: 0 14px 44px rgb(0 0 0 / 38%), inset 0 1px 0 rgb(255 255 255 / 8%);
+    color: #f4eef7;
+    font-family: Arial, Helvetica, sans-serif;
+    cursor: default;
+    backdrop-filter: blur(16px) saturate(118%);
+}
+
+.console.collapsed { width: min(280px, calc(100% - 24px)); height: auto; min-height: 0; grid-template-rows: auto; gap: 0; padding: 11px 13px; }
+.collapsed > :not(.header) { display: none; }
+.header,
+.latestHeader,
+.historyHeader { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.header h2 { margin: 2px 0 0; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+.eyebrow { color: #aeb4b9; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.headerActions { display: flex; align-items: center; gap: 9px; }
+.roomCode { color: #aeb4b9; font-family: "Courier New", monospace; font-size: 12px; letter-spacing: .12em; }
+.collapseButton { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid rgb(255 255 255 / 13%); border-radius: 7px; background: rgb(255 255 255 / 5%); color: #e1e4e6; font-size: 18px; line-height: 1; cursor: pointer; }
+.collapseButton:hover { border-color: rgb(245 224 255 / 35%); background: rgb(255 255 255 / 10%); color: #fff; }
+
+.dieGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.dieTile { position: relative; min-width: 0; height: 42px; overflow: hidden; border: 1px solid rgb(215 220 225 / 18%); border-radius: 8px; background: linear-gradient(145deg, rgb(255 255 255 / 7%), rgb(255 255 255 / 2%)); transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+.dieTile.hasDice { border-color: rgb(244 91 100 / 62%); background: linear-gradient(145deg, rgb(159 31 41 / 34%), rgb(70 23 28 / 30%)); }
+.dieTile:not(.infinityTile):hover { transform: translateY(-1px); border-color: rgb(234 214 243 / 48%); }
+.dieButton { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; gap: 8px; padding: 0 28px 0 8px; border: 0; background: transparent; color: #e2e5e7; cursor: pointer; touch-action: manipulation; }
+.dieButton > span { font-size: 15px; font-weight: 700; }
+.dieButton > b { display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid rgb(255 255 255 / 12%); border-radius: 50%; background: rgb(0 0 0 / 20%); color: #adb3b8; font-size: 12px; font-variant-numeric: tabular-nums; }
+.hasDice .dieButton > b { border-color: rgb(242 223 250 / 30%); background: rgb(242 223 250 / 14%); color: #fff; }
+.addButton { position: absolute; z-index: 2; top: 3px; right: 3px; display: grid; width: 20px; height: 20px; place-items: center; padding: 0 0 1px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 6px; background: rgb(255 255 255 / 6%); color: #c9cdd1; font-size: 15px; line-height: 1; cursor: pointer; }
+.addButton:hover { border-color: rgb(245 224 255 / 38%); background: rgb(255 255 255 / 14%); color: #fff; }
+
+.infinityTile { overflow: visible; border: 0; background: transparent; }
+.infinityTile::before { position: absolute; inset: 0; clip-path: polygon(17% 0, 83% 0, 100% 50%, 83% 100%, 17% 100%, 0 50%); background: linear-gradient(140deg, #e35a62 0%, #a2242d 42%, #4f171c 100%); box-shadow: 0 4px 12px rgb(142 22 32 / 28%); content: ""; }
+.infinityTile::after { position: absolute; inset: 2px; clip-path: polygon(17% 0, 83% 0, 100% 50%, 83% 100%, 17% 100%, 0 50%); background: linear-gradient(145deg, rgb(31 23 25 / 70%), rgb(62 28 32 / 80%)); content: ""; }
+.infinityTile.hasDice::before { background: linear-gradient(140deg, #ffd1d3 0%, #e0444d 40%, #8b2028 100%); }
+.infinityButton { position: relative; z-index: 1; justify-content: center; gap: 5px; padding: 0 27px 0 10px; }
+.infinityButton > small { color: #c7cbd0; font-size: 10px; }
+.infinityButton > b { width: 20px; height: 20px; }
+.infinityMark { color: #f0f2f4 !important; font-family: Georgia, serif; font-size: 25px !important; line-height: .7; text-shadow: 0 0 9px rgb(240 76 86 / 42%); }
+.infinityTile .addButton { top: 11px; right: 8px; border-color: rgb(255 255 255 / 22%); background: rgb(255 255 255 / 10%); color: #f3e8fa; }
+
+.poolControls { display: grid; grid-template-columns: minmax(100px, 1fr) auto auto; align-items: center; gap: 9px; }
+.faceCount { display: flex; min-width: 0; flex-direction: column; gap: 3px; color: #a4aaaf; font-size: 11px; letter-spacing: .03em; }
+.faceCount input { width: 100%; height: 32px; padding: 4px 8px; border: 1px solid rgb(230 212 239 / 19%); border-radius: 7px; outline: none; background: rgb(0 0 0 / 27%); color: #f7eff9; font: 14px "Courier New", monospace; }
+.faceCount input:focus { border-color: rgb(245 91 100 / 74%); }
+.poolSummary { display: flex; flex-direction: column; gap: 3px; color: #aab0b5; font-size: 10px; white-space: nowrap; }
+.poolSummary strong { color: #f2e9f5; font-size: 15px; font-variant-numeric: tabular-nums; }
+.poolSummary small { color: #999fa4; font-size: 10px; font-weight: 500; }
+.rollButton { display: inline-flex; height: 39px; align-items: center; gap: 7px; padding: 0 12px; border: 1px solid rgb(255 124 132 / 42%); border-radius: 8px; background: linear-gradient(135deg, rgb(190 40 50 / 78%), rgb(99 28 35 / 88%)); box-shadow: 0 4px 12px rgb(0 0 0 / 19%), inset 0 1px 0 rgb(255 255 255 / 14%); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.rollButton:hover:not(:disabled) { background: linear-gradient(135deg, rgb(220 52 63 / 90%), rgb(130 29 38 / 94%)); }
+.rollButton:disabled { cursor: not-allowed; opacity: .45; }
+.rollIcon { font-size: 17px; }
+
+.latest { min-width: 0; padding: 9px 10px; border: 1px solid rgb(232 213 241 / 11%); border-radius: 8px; background: rgb(255 255 255 / 3%); }
+.latestHeader { margin-bottom: 7px; color: #a4aaaf; font-size: 10px; letter-spacing: .1em; }
+.latestHeader strong { color: #f5edf8; font-size: 16px; letter-spacing: 0; }
+.latestDice { display: flex; max-height: 49px; flex-wrap: wrap; gap: 4px; overflow: hidden; }
+.latestDice > span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; border-radius: 5px; background: rgb(205 48 58 / 13%); color: #eee4f2; font-size: 11px; font-variant-numeric: tabular-nums; }
+.latestDice > span b { color: #fff; font-size: 12px; font-weight: 700; }
+.latest p { margin: 4px 0; color: #a99caf; font-size: 12px; text-align: center; }
+
+.historySection { display: grid; min-height: 0; grid-template-rows: auto minmax(0, 1fr); gap: 6px; }
+.historyHeader h3 { margin: 0; color: #e7dceB; font-size: 14px; font-weight: 650; }
+.historyHeader h3 span { padding-left: 5px; color: #a295a9; font-size: 11px; font-weight: 500; }
+.historyHeader button { display: inline-flex; align-items: center; gap: 5px; padding: 5px 7px; border: 0; border-radius: 6px; background: transparent; color: #bdc2c6; font-size: 11px; cursor: pointer; }
+.historyHeader button:hover { background: rgb(255 255 255 / 7%); color: #fff; }
+.historyList { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgb(203 60 69 / 58%) transparent; }
+.historyList::-webkit-scrollbar { width: 6px; }
+.historyList::-webkit-scrollbar-track { background: transparent; }
+.historyList::-webkit-scrollbar-thumb { border-radius: 99px; background: rgb(203 60 69 / 40%); }
+.historyList::-webkit-scrollbar-thumb:hover { background: rgb(238 85 94 / 70%); }
+.historyRoll { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: start; gap: 7px; padding: 8px 4px; border-top: 1px solid rgb(255 255 255 / 6%); }
+.historyRoll time { padding-top: 3px; color: #9ba1a6; font-size: 10px; font-variant-numeric: tabular-nums; }
+.historyActor { grid-column: 2 / -1; color: #ff858a; font-size: 11px; font-weight: 700; }
+.historyActor + .historyDice { grid-column: 2; }
+.historyRoll:has(.historyActor) > strong { grid-column: 3; grid-row: 2; }
+.historyDice { display: flex; min-width: 0; flex-wrap: wrap; gap: 4px; }
+.historyDice span { display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 5px; border: 1px solid rgb(255 255 255 / 7%); border-radius: 5px; background: rgb(255 255 255 / 3%); color: #f0e8f3; font-size: 11px; font-variant-numeric: tabular-nums; }
+.historyDice i { color: #aeb4b9; font-size: 9px; font-style: normal; }
+.historyRoll > strong { padding-top: 2px; color: #f6edf9; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emptyHistory { margin: 16px 5px; color: #9ba1a6; font-size: 12px; text-align: center; }
+.hint { margin: 0; color: #989ea3; font-size: 10px; text-align: right; letter-spacing: .025em; }
+
+@media (max-width: 620px) {
+    .console { right: 7px; bottom: 7px; width: min(310px, calc(100% - 14px)); height: min(500px, calc(100% - 14px)); min-height: 0; grid-template-rows: auto auto auto auto minmax(110px, 1fr) auto; gap: 7px; padding: 10px; border-radius: 11px; }
+    .console.collapsed { width: min(260px, calc(100% - 14px)); height: auto; grid-template-rows: auto; }
+    .header h2 { font-size: 15px; }
+    .eyebrow { font-size: 9px; }
+    .dieGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    .dieTile { height: 33px; }
+    .dieButton { gap: 3px; padding: 0 18px 0 3px; }
+    .dieButton > span { font-size: 11px; }
+    .dieButton > b { width: 17px; height: 17px; font-size: 10px; }
+    .addButton { top: 2px; right: 2px; width: 16px; height: 16px; font-size: 12px; }
+    .poolControls { grid-template-columns: minmax(75px, 1fr) auto auto; gap: 5px; }
+    .faceCount { font-size: 9px; }
+    .faceCount input { height: 28px; font-size: 12px; }
+    .poolSummary { font-size: 9px; }
+    .rollButton { height: 34px; gap: 4px; padding-inline: 8px; font-size: 11px; }
+    .latest, .hint { display: none; }
+    .infinityMark { font-size: 19px !important; }
+    .infinityButton > small { font-size: 8px; }
+    .historyRoll { grid-template-columns: 35px minmax(0, 1fr) auto; gap: 5px; }
+    .historyRoll time { font-size: 9px; }
+    .historyDice span { font-size: 10px; }
+}
+
+@media (max-height: 520px) and (min-width: 621px) {
+    .console { height: calc(100% - 24px); min-height: 0; gap: 6px; padding: 10px; }
+    .dieTile { height: 34px; }
+    .latest { padding-block: 6px; }
+    .latestDice { max-height: 34px; }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#393e43"/>
+      <stop offset="1" stop-color="#0d0f12"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ef5a63"/>
+      <stop offset="1" stop-color="#851d26"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#background)"/>
+  <path d="m32 4 18 5 11 15 1 18-12 15-18 4-18-7L4 39l2-17L17 8z" fill="#871d25" stroke="#281215" stroke-linejoin="round" stroke-width="1.5"/>
+  <path d="m17 8 15-4 4 17-9 8L6 22z" fill="#ef5a63" stroke="#281215" stroke-linejoin="round" stroke-width="1.2"/>
+  <path d="m32 4 18 5 11 15-16 3-9-6z" fill="#bd2932" stroke="#281215" stroke-linejoin="round" stroke-width="1.2"/>
+  <path d="m27 29 9-8 9 6 7 16-14 10-15-7z" fill="url(#face)" stroke="#281215" stroke-linejoin="round" stroke-width="1.2"/>
+  <path d="m6 22 21 7-3 17-10 9L4 39z" fill="#8e1e27" stroke="#281215" stroke-linejoin="round" stroke-width="1.2"/>
+  <path d="m21 46 17 7 14-10 9-1-12 15-18 4-18-7z" fill="#57171d" stroke="#281215" stroke-linejoin="round" stroke-width="1.2"/>
+  <text x="39" y="40" fill="#fff8f8" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="900" text-anchor="middle">20</text>
+</svg>

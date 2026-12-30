@@ -1,0 +1,25 @@
+.gameBoard { position: absolute; inset: 0; overflow: hidden; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: #e6a2a4; font: 14px "Courier New", monospace; }
+.viewport { position: absolute; inset: 0; overflow: hidden; background: #050607; cursor: grab; touch-action: none; user-select: none; }
+.viewport.panning { cursor: grabbing; }
+.grid { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle, rgb(197 166 211 / 17%) 1px, transparent 1.3px); }
+.world { position: absolute; top: 50%; left: 50%; width: 0; height: 0; }
+.scaledWorld { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+@supports not (zoom: 1) { .scaledWorld { transform: scale(var(--board-zoom)); transform-origin: 0 0; } }
+.zoomControls { position: absolute; z-index: 7; top: clamp(10px, 1.4vw, 19px); right: clamp(10px, 1.4vw, 19px); display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid rgb(223 228 232 / 17%); border-radius: 8px; background: rgb(20 22 25 / 82%); box-shadow: 0 4px 18px rgb(0 0 0 / 30%); color: #d3d7db; font-family: Arial, Helvetica, sans-serif; cursor: default; backdrop-filter: blur(10px); }
+.zoomControls button { display: grid; min-width: 26px; height: 25px; place-items: center; padding: 0 5px; border: 0; border-radius: 5px; background: transparent; color: #dfd3e4; font-size: 15px; cursor: pointer; }
+.zoomControls button:hover { background: rgb(255 255 255 / 9%); color: #fff; }
+.zoomControls > span { min-width: 34px; color: #afa2b5; font: 9px "Courier New", monospace; text-align: center; }
+.personalColor { width: 23px; height: 23px; padding: 1px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 5px; background: #222529; cursor: pointer; }
+.zoomControls .resetZoom,
+.zoomControls .oneToOne { min-width: 38px; border-left: 1px solid rgb(255 255 255 / 10%); color: #ff777d; font-size: 8px; }
+.zoomControls .oneToOne { min-width: 31px; border-left: 0; }
+.boardHint { position: absolute; bottom: 14px; left: 18px; margin: 0; color: rgb(184 169 192 / 47%); font: 8px Arial, Helvetica, sans-serif; letter-spacing: .035em; pointer-events: none; }
+
+@media (max-width: 620px) {
+    .zoomControls { top: 7px; right: 7px; gap: 2px; padding: 3px; }
+    .zoomControls button { min-width: 23px; height: 22px; }
+    .zoomControls .resetZoom { min-width: 34px; }
+    .zoomControls .oneToOne { min-width: 27px; }
+    .boardHint { bottom: 8px; left: 8px; max-width: 38%; font-size: 6px; line-height: 1.35; }
+}
